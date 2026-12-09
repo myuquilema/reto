@@ -15,7 +15,7 @@ Después de cada cambio ejecuta `pytest` y anota el resultado.
 | 2  | Refactoriza el bloque VIP de registrar_ventas con sus tres condiciones anidadas en un solo if sin cambiar el comportamiento             | Los cuatro niveles de if anidados se convierten en un solo if con cinco condiciones con la misma logica                 | Baja las metricas quitando SIM102, aumenta la legibilidad  manteniendo el mismo orden de evaluacion              | tests\test_almacen.py [15%]<br>tests\test_gestor.py [80%]<br>tests\test_reportes.py [100%]         |
 | 3  | Elimina la funcion reporteViejoCSV de src/reportes.py por que es codigo muerto, borra la funcion completa incluido sus comentarios y su cuerpo             | La funcion completa ha sido eliminada desapareciendo errores N802(camelcase) y SIM115(open sin with)                 | Es codigo que no es referenciado en ningun script, su borrado no altera ningun algoritmo, la metrica bajo a 13              | tests\test_almacen.py [15%]<br>tests\test_gestor.py [80%]<br>tests\test_reportes.py [100%]         |
 | 4  | En src/almacen.py, cambia los open que no usan with en guardar_datos y cargar_datos por bloques with, sin cambiar el comportamiento. Quita el modo "r" redundante. Las asignaciones al estado global deben quedar fuera del with             | Los dos open en almacen.py pasan a usar with que cierra el archivo automaticamente, se elimina modo r redundante                     | Aumenta la seguridad al no dejar un archivo abierto si falla de forma inesperada, ademas se consigue codigo mas legible              | tests\test_almacen.py [15%]<br>tests\test_gestor.py [80%]<br>tests\test_reportes.py [100%]         |
-| 5  |              |                  |               |          |
+| 5  | La funciones de python debe usar minusculas y guines bajos, renombrar hayArchivo por hay_archivo en src/almacen.py y simplifica su cuerpo a "return os.path.exists(ruta)", actualiza la unica llamada en src/main.py             | Se redefinio la funcion hayArchivo a hay_archivo y su unica llamada en main.py fue actualizada, la funcion cumple el  formato de nombres de python para funciones, se elimino if/else innecesarios                 | La funcion es mas legible y elimina condicionales innecesarios retirando el error N802, logrando el mismo comportamiento y llamadas actualizadas en main.py              | tests\test_almacen.py [15%]<br>tests\test_gestor.py [80%]<br>tests\test_reportes.py [100%]         |
 
 > Agrega más filas si realizas más de 5 refactorizaciones.
 
@@ -25,4 +25,4 @@ Responde: ¿Qué tan útil fue Claude Code para detectar y corregir los problema
 ¿Qué propuso la IA que tú no habías notado? ¿En qué casos tuviste que corregir
 o rechazar sus sugerencias? ¿Qué aprendiste sobre refactorizar con apoyo de IA?
 
-*(Escribe aquí tu reflexión)*
+
