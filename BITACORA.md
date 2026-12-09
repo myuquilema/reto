@@ -11,7 +11,7 @@ Después de cada cambio ejecuta `pytest` y anota el resultado.
 
 | #  | Prompt usado | Cambio realizado | Justificación | Tests OK |
 |----|--------------|------------------|---------------|----------|
-| 1  |              |                  |               |          |
+| 1  | Se debe extraer la regla de descuento por columna a una funciona compartida, primero crear una funcion que devuelva el descuento por volumen, con el mismo calculo y mismos valores, usala en registra_venta y cotizar, conserva orden de operacion y redondeos             | Se creo una funcion nueva que evita duplicados, registrar_venta y contizar usan la misma funcion remplazando bloque de codigo  duplicado                  | Sin duplicacion, mismo calculos y mismo valores, la complejidad bajo de 20 a 18 y ya no tiene C901 y SIM108              | tests\test_almacen.py [15%]<br>tests\test_gestor.py [80%]<br>tests\test_reportes.py [100%]         |
 | 2  |              |                  |               |          |
 | 3  |              |                  |               |          |
 | 4  |              |                  |               |          |
