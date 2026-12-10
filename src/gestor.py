@@ -83,6 +83,15 @@ def buscarProducto(texto):
     return temp2
 
 
+def calcular_descuento_volumen(subtotal):
+    """Descuento por volumen: 10% desde 1000, 5% desde 500, 0 si no alcanza."""
+    if subtotal >= 1000:
+        return subtotal * 0.10
+    if subtotal >= 500:
+        return subtotal * 0.05
+    return 0
+
+
 def registrar_venta(codigo, cantidad, cliente=""):
     """Registra una venta completa.
 
@@ -113,21 +122,17 @@ def registrar_venta(codigo, cantidad, cliente=""):
     # calculo del subtotal
     aux = temp2["precio"] * cantidad
     # descuentos por volumen de compra
-    desc = 0
-    if aux >= 1000:
-        desc = aux * 0.10
-    else:
-        if aux >= 500:
-            desc = aux * 0.05
-        else:
-            desc = 0
+    desc = calcular_descuento_volumen(aux)
     # los clientes cuyo codigo empieza con VIP tienen un extra,
     # pero solo si su compra (ya con descuento) pasa de cierto monto
-    if cliente != "" and cliente is not None:
-        if len(cliente) >= 3:
-            if cliente[0:3] == "VIP":
-                if aux - desc > 200:
-                    desc = desc + aux * 0.02
+    if (
+        cliente is not None
+        and cliente != ""
+        and len(cliente) >= 3
+        and cliente[0:3] == "VIP"
+        and aux - desc > 200
+    ):
+        desc = desc + aux * 0.02
     base = aux - desc
     impuesto = base * 0.16
     total = round(base + impuesto, 2)
@@ -171,12 +176,7 @@ def cotizar(codigo, cantidad):
         ultimo_error = "cantidad invalida"
         return None
     aux = INVENTARIO[codigo]["precio"] * cantidad
-    desc = 0
-    if aux >= 1000:
-        desc = aux * 0.10
-    else:
-        if aux >= 500:
-            desc = aux * 0.05
+    desc = calcular_descuento_volumen(aux)
     base = aux - desc
     total = base + base * 0.16
     return round(total, 2)
